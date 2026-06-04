@@ -1,0 +1,2910 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>快手招商中心 - 商品公海 Demo</title>
+    <style>
+      :root {
+        --bg: #f4f6fa;
+        --panel: #ffffff;
+        --line: #e8edf5;
+        --line-strong: #d9e0ec;
+        --text: #202633;
+        --muted: #667085;
+        --subtle: #98a2b3;
+        --blue: #2468f2;
+        --blue-soft: #eaf1ff;
+        --green: #10a37f;
+        --red: #f04438;
+        --orange: #f79009;
+        --nav: #1f5eff;
+        --shadow: 0 6px 18px rgba(31, 43, 77, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 1180px;
+        color: var(--text);
+        background: var(--bg);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", Arial, sans-serif;
+        font-size: 14px;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 52px 220px minmax(900px, 1fr);
+        grid-template-rows: 56px 1fr;
+      }
+
+      .topbar {
+        grid-column: 1 / 4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background:
+          linear-gradient(135deg, #1c77ff 0 50%, transparent 50%),
+          linear-gradient(225deg, #29c0ff 0 50%, transparent 50%),
+          linear-gradient(0deg, #5b7cfa, #5b7cfa);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+      }
+
+      .platform {
+        height: 34px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: #fff;
+        color: #111827;
+        font-weight: 600;
+      }
+
+      .platform-icon {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+        background: #111827;
+        color: #fff;
+        font-size: 12px;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff6b35, #2468f2);
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1px var(--line-strong);
+      }
+
+      .rail {
+        grid-row: 2;
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding-top: 12px;
+      }
+
+      .rail-item {
+        width: 44px;
+        height: 52px;
+        margin: 0 auto 8px;
+        display: grid;
+        place-items: center;
+        color: #70809a;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+
+      .rail-item.active {
+        color: #fff;
+        background: var(--nav);
+      }
+
+      .sidebar {
+        grid-row: 2;
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding: 18px 0;
+      }
+
+      .menu-section {
+        margin-bottom: 18px;
+      }
+
+      .menu-title,
+      .menu-link {
+        height: 42px;
+        display: flex;
+        align-items: center;
+        padding: 0 22px;
+      }
+
+      .menu-title {
+        justify-content: space-between;
+        font-weight: 700;
+        color: #1f2937;
+      }
+
+      .menu-link {
+        color: #344054;
+        cursor: pointer;
+      }
+
+      .menu-link.active {
+        margin: 0 12px;
+        padding: 0 10px;
+        color: var(--blue);
+        background: var(--blue-soft);
+        border-radius: 4px;
+        font-weight: 700;
+      }
+
+      .badge {
+        min-width: 26px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 11px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        background: #f97066;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      main {
+        grid-column: 3;
+        grid-row: 2;
+        padding: 14px 18px 18px;
+        overflow: hidden;
+      }
+
+      .notice {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border: 1px solid #d8e6ff;
+        border-radius: 6px;
+        background: #f7fbff;
+        color: #31506f;
+        font-size: 13px;
+      }
+
+      .notice strong {
+        color: #163f85;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .page-title-row {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab-row {
+        display: flex;
+        align-items: center;
+        gap: 34px;
+        height: 54px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tab {
+        height: 54px;
+        display: inline-flex;
+        align-items: center;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: #4b5565;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      .tab.active {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+        font-weight: 700;
+      }
+
+      .my-filter-grid {
+        display: grid;
+        grid-template-columns: 120px 1fr 1fr 1fr;
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .reason-badge,
+      .urgency-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 24px;
+        padding: 0 8px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+
+      .reason-badge {
+        color: #344054;
+        background: #f3f6fb;
+      }
+
+      .urgency-badge {
+        color: #d92d20;
+        background: #ffebe9;
+      }
+
+      .status-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--blue);
+      }
+
+      .status-text::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+
+      .status-text.success {
+        color: #12b76a;
+      }
+
+      .coop-type-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border-radius: 5px;
+        color: var(--blue);
+        background: var(--blue-soft);
+        font-size: 12px;
+      }
+
+      .unfinished-badge {
+        margin-left: 8px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: #d92d20;
+        background: #fff1e8;
+        font-size: 12px;
+      }
+
+      .countdown {
+        color: #12b76a;
+        font-weight: 700;
+      }
+
+      .empty-state {
+        padding: 70px 24px;
+        color: var(--muted);
+        text-align: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .toast {
+        position: fixed;
+        top: 90px;
+        left: 50%;
+        z-index: 30;
+        min-width: 560px;
+        transform: translateX(-50%);
+        display: none;
+        align-items: center;
+        gap: 14px;
+        padding: 22px 28px;
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+        color: #1f2937;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .toast.show {
+        display: flex;
+      }
+
+      .toast::before {
+        content: "✓";
+        width: 28px;
+        height: 28px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: #2fbf71;
+      }
+
+      .panel {
+        background: var(--panel);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+      }
+
+      .filter-panel {
+        margin-bottom: 12px;
+        padding: 14px;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .panel-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .help {
+        width: 16px;
+        height: 16px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #7a8ba6;
+        border: 1px solid #a7b3c8;
+        font-size: 12px;
+      }
+
+      .link-button,
+      .text-button {
+        border: 0;
+        background: transparent;
+        color: var(--blue);
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .text-button[disabled] {
+        color: #b6c0d1;
+        cursor: not-allowed;
+      }
+
+      .text-button[disabled],
+      .action-tip .text-button[disabled] {
+        pointer-events: none;
+      }
+
+      .action-tip {
+        display: inline-flex;
+      }
+
+      .filter-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 12px;
+      }
+
+      .search-combo {
+        display: grid;
+        grid-template-columns: 118px 1fr;
+      }
+
+      .search-combo .control:first-child {
+        border-radius: 4px 0 0 4px;
+      }
+
+      .search-combo .control:last-child {
+        margin-left: -1px;
+        border-radius: 0 4px 4px 0;
+      }
+
+      .field-with-arrow {
+        position: relative;
+      }
+
+      .field-with-arrow .control {
+        padding-right: 38px;
+      }
+
+      .field-arrow {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+        color: #a7b0c0;
+        pointer-events: none;
+      }
+
+      .claim-product-picker {
+        max-height: 340px;
+        margin-top: 10px;
+        overflow-y: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      }
+
+      .claim-picker-item {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 74px 1fr;
+        gap: 12px;
+        padding: 10px;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .claim-picker-item:last-child {
+        border-bottom: 0;
+      }
+
+      .claim-picker-item:hover {
+        background: #f7fbff;
+      }
+
+      .claim-picker-thumb {
+        position: relative;
+        width: 74px;
+        height: 74px;
+        border-radius: 5px;
+        overflow: hidden;
+        background: var(--thumb-bg);
+      }
+
+      .claim-picker-status {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 22px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: rgba(17, 24, 39, 0.72);
+        font-size: 12px;
+      }
+
+      .claim-picker-title {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: #1f2937;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 24px;
+      }
+
+      .claim-picker-meta {
+        color: #667085;
+        line-height: 22px;
+      }
+
+      .control {
+        height: 34px;
+        width: 100%;
+        padding: 0 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 4px;
+        color: #344054;
+        background: #fff;
+      }
+
+      .control::placeholder {
+        color: #a7b0c0;
+      }
+
+      .filter-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .btn {
+        height: 32px;
+        min-width: 72px;
+        padding: 0 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 4px;
+        color: #344054;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      .btn.primary {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: #fff;
+      }
+
+      .table-panel {
+        overflow: hidden;
+      }
+
+      .table-toolbar {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .toolbar-side {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+      }
+
+      label.check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        background: #fff;
+      }
+
+      table {
+        width: 100%;
+        min-width: 1540px;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: middle;
+      }
+
+      th {
+        height: 44px;
+        color: #4b5565;
+        background: #f3f6fb;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      tr:hover td {
+        background: #fbfdff;
+      }
+
+      .sort {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .sort::after {
+        content: "↕";
+        color: #b5c0d3;
+        font-size: 12px;
+      }
+
+      .product-cell {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 5px;
+        border: 1px solid var(--line);
+        background: var(--thumb-bg, linear-gradient(135deg, #f7b267, #f79d65));
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-main {
+        min-width: 0;
+      }
+
+      .product-title {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: #1f2937;
+        font-weight: 600;
+        line-height: 20px;
+      }
+
+      .product-meta,
+      .store-line,
+      .leader-line {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .store-line {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      .tag {
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 5px;
+        border-radius: 4px;
+        color: #475467;
+        background: #eef2f7;
+        font-size: 11px;
+      }
+
+      .tag.blue {
+        color: #175cd3;
+        background: #eaf1ff;
+      }
+
+      .tag.green {
+        color: #067647;
+        background: #ecfdf3;
+      }
+
+      .tag.orange {
+        color: #b54708;
+        background: #fff4e5;
+      }
+
+      .coop-icon {
+        width: 18px;
+        height: 18px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 5px;
+        color: #fff;
+        background: linear-gradient(135deg, #2468f2, #f79009);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .coop-icon.none {
+        color: #98a2b3;
+        background: #eef2f7;
+      }
+
+      .price {
+        font-weight: 600;
+      }
+
+      .num {
+        color: #344054;
+      }
+
+      .empty {
+        color: #98a2b3;
+      }
+
+      .leaders {
+        max-height: 58px;
+        overflow: hidden;
+      }
+
+      .row-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+      }
+
+      .pagination {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 0 14px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+
+      .page {
+        min-width: 28px;
+        height: 28px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: #f8fafc;
+        color: #667085;
+      }
+
+      .page.active {
+        color: #fff;
+        background: var(--blue);
+        border-color: var(--blue);
+      }
+
+      .drawer,
+      .modal-mask {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+      }
+
+      .drawer.open,
+      .modal-mask.open {
+        display: block;
+      }
+
+      .modal-mask {
+        background: rgba(17, 24, 39, 0.28);
+      }
+
+      .modal {
+        width: 520px;
+        margin: 12vh auto 0;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+        overflow: hidden;
+      }
+
+      .modal-head,
+      .drawer-head {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        border-bottom: 1px solid var(--line);
+        font-weight: 700;
+      }
+
+      .close {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .modal-body {
+        padding: 18px;
+      }
+
+      .modal-foot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 18px 18px;
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .kv dt {
+        color: var(--muted);
+      }
+
+      .kv dd {
+        margin: 0;
+      }
+
+      .modal-product {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 12px;
+        align-items: center;
+        margin: 8px 0 14px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #f5f7fb;
+      }
+
+      .modal-title {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 24px;
+      }
+
+      .form-row {
+        margin-top: 14px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #344054;
+        font-weight: 600;
+      }
+
+      .required {
+        color: var(--red);
+      }
+
+      .radio-row {
+        display: flex;
+        gap: 24px;
+        margin-top: 8px;
+      }
+
+      .radio-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .textarea {
+        width: 100%;
+        min-height: 86px;
+        padding: 10px;
+        resize: vertical;
+        border: 1px solid var(--line-strong);
+        border-radius: 5px;
+      }
+
+      .field-error {
+        display: none;
+        margin-top: 6px;
+        color: var(--red);
+        font-size: 12px;
+      }
+
+      .field-error.show {
+        display: block;
+      }
+
+      .drawer {
+        pointer-events: none;
+      }
+
+      .drawer::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.18);
+        pointer-events: auto;
+      }
+
+      .drawer-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 460px;
+        height: 100%;
+        background: #fff;
+        box-shadow: -18px 0 40px rgba(15, 23, 42, 0.14);
+        pointer-events: auto;
+      }
+
+      .drawer-body {
+        padding: 16px 18px;
+      }
+
+      .history-item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .history-time {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+
+      .follow-record {
+        padding: 16px 0;
+      }
+
+      .follow-record-head {
+        display: grid;
+        grid-template-columns: 32px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .follow-avatar {
+        width: 32px;
+        height: 32px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(135deg, #2468f2, #f79009);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .follow-recorder {
+        color: #1f2937;
+        font-weight: 700;
+      }
+
+      .follow-content {
+        margin-left: 46px;
+        padding: 12px 14px;
+        border-radius: 6px;
+        background: #f7f8fb;
+        color: #344054;
+        line-height: 22px;
+      }
+
+      .drawer-tabs {
+        display: flex;
+        gap: 26px;
+        height: 44px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .drawer-tab {
+        height: 44px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: #4b5565;
+        cursor: pointer;
+      }
+
+      .drawer-tab.active {
+        color: var(--blue);
+        border-bottom-color: var(--blue);
+        font-weight: 700;
+      }
+
+      .upload-box {
+        height: 156px;
+        display: grid;
+        place-items: center;
+        margin-top: 8px;
+        border-radius: 6px;
+        background: #f3f6fb;
+        color: #667085;
+        text-align: center;
+      }
+
+      .upload-icon {
+        display: block;
+        margin-bottom: 8px;
+        color: #a7b0c0;
+        font-size: 34px;
+      }
+
+      .drawer-foot {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .cancel-note {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: #344054;
+        line-height: 20px;
+      }
+
+      .info-dot {
+        width: 22px;
+        height: 22px;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 auto;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>招商中心</span>
+        </div>
+        <div class="top-actions">
+          <div class="platform"><span class="platform-icon">快</span> 快手</div>
+          <span>通知</span>
+          <span class="avatar" aria-label="用户头像"></span>
+        </div>
+      </header>
+
+      <aside class="rail" aria-label="一级导航">
+        <div class="rail-item">首页</div>
+        <div class="rail-item">订单</div>
+        <div class="rail-item">样品</div>
+        <div class="rail-item active">商品</div>
+        <div class="rail-item">合作</div>
+        <div class="rail-item">营销</div>
+        <div class="rail-item">内容</div>
+        <div class="rail-item">资金</div>
+      </aside>
+
+      <aside class="sidebar" aria-label="商品导航">
+        <section class="menu-section">
+          <div class="menu-title">招商活动 <span>⌃</span></div>
+          <div class="menu-link" data-page="signup">报名商品</div>
+        </section>
+        <section class="menu-section">
+          <div class="menu-title">拓品管理 <span>⌃</span></div>
+          <div class="menu-link active" data-page="public">商品公海</div>
+          <div class="menu-link" data-page="mine">我的拓品</div>
+        </section>
+      </aside>
+
+      <main>
+        <div class="notice public-page">
+          <div>
+            <strong>页面定位：</strong>
+            快手招商中心新增“商品公海”，先承接抖音拓品线索列表形态，供招商/拓品人员发现高潜商品并认领跟进。
+          </div>
+          <div>数据来源：近30天全网销量大于1000且无绑定招商的商品</div>
+        </div>
+
+        <section class="panel filter-panel public-page" aria-label="筛选">
+          <div class="panel-head">
+            <div class="panel-title">筛选</div>
+            <button class="link-button" id="resetTop">重置</button>
+          </div>
+          <div class="filter-grid">
+            <div class="search-combo">
+              <select class="control" id="keywordType">
+                <option value="title">商品名称</option>
+                <option value="id">商品ID</option>
+                <option value="code">商品口令</option>
+              </select>
+              <input class="control" id="keyword" placeholder="请输入" />
+            </div>
+            <input class="control" id="storeKeyword" placeholder="店铺名称：请输入" />
+            <select class="control" id="category">
+              <option value="" selected disabled hidden>商品类目</option>
+              <option>食品饮料</option>
+              <option>服饰内衣</option>
+              <option>个护家清</option>
+              <option>宠物生活</option>
+              <option>生鲜蔬果</option>
+            </select>
+            <select class="control" id="shopCoopStatus">
+              <option value="" selected disabled hidden>店铺合作状态</option>
+              <option>未合作</option>
+              <option>拓展中</option>
+              <option>已合作</option>
+            </select>
+            <select class="control" id="hasLeader">
+              <option value="" selected disabled hidden>有无团长</option>
+              <option value="yes">有合作团长</option>
+              <option value="no">暂无合作团长</option>
+            </select>
+            <select class="control" id="officialTag">
+              <option value="" selected disabled hidden>官方商品标签：不限</option>
+              <option>平台补贴</option>
+              <option>已获得流量扶持</option>
+              <option>直播返佣</option>
+              <option>直播同款</option>
+              <option>政策补贴</option>
+            </select>
+            <select class="control" id="advisor">
+              <option value="" selected disabled hidden>招商顾问</option>
+              <option>张楠</option>
+              <option>刘洋</option>
+              <option>未分配</option>
+            </select>
+            <select class="control" id="reason">
+              <option value="" selected disabled hidden>流入原因</option>
+              <option>待谈品超时</option>
+              <option>谈品中超时</option>
+              <option>报名超时</option>
+              <option>拓品失败</option>
+              <option>招商删除/取消选品</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button class="btn" id="resetBtn">重置</button>
+            <button class="btn primary" id="searchBtn">查询</button>
+          </div>
+        </section>
+
+        <section class="panel table-panel public-page" aria-label="数据列表">
+          <div class="table-toolbar">
+            <div class="panel-title">数据列表 <span class="help" title="来源说明：近30天全网销量大于1000的商品，且当前无绑定招商。">?</span></div>
+            <div class="toolbar-side">
+              <label class="check"><input type="checkbox" id="mineOnly" /> 我的合作店铺</label>
+              <button class="link-button" id="rulesBtn" title="更新说明：添加货架数、货架近30日销量、昨日全网销量、近7天全网销量每日更新；商品信息和其他数据每小时更新。">数据更新规则</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <colgroup>
+                <col style="width: 330px" />
+                <col style="width: 90px" />
+                <col style="width: 120px" />
+                <col style="width: 130px" />
+                <col style="width: 150px" />
+                <col style="width: 130px" />
+                <col style="width: 140px" />
+                <col style="width: 240px" />
+                <col style="width: 130px" />
+                <col style="width: 150px" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>商品信息</th>
+                  <th><span class="sort" data-sort="price">价格</span></th>
+                  <th><span class="sort" data-sort="sales1">昨日全网销量</span></th>
+                  <th><span class="sort" data-sort="sales7">近7天全网销量</span></th>
+                  <th>货架30日销量</th>
+                  <th>添加货架数</th>
+                  <th>全网动销达人数</th>
+                  <th>合作团长信息</th>
+                  <th><span class="sort" data-sort="inflowTime">流入时间</span></th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="totalText">共 0 条</span>
+            <span class="page">‹</span>
+            <span class="page active">1</span>
+            <span class="page">2</span>
+            <span class="page">3</span>
+            <span class="page">4</span>
+            <span class="page">5</span>
+            <span class="page">...</span>
+            <span class="page">500</span>
+            <span class="page">›</span>
+            <select class="control" style="width: 96px">
+              <option>20 条/页</option>
+              <option>50 条/页</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="myProductPage" aria-label="我的拓品">
+          <div class="tab-row" id="myTabs">
+            <button class="tab active" data-tab="waitTalk">待谈品 <span data-count="waitTalk"></span></button>
+            <button class="tab" data-tab="talking">谈品中 <span data-count="talking"></span></button>
+            <button class="tab" data-tab="waitEnroll">待报名 <span data-count="waitEnroll"></span></button>
+            <button class="tab" data-tab="failed">拓品失败 <span data-count="failed"></span></button>
+          </div>
+          <div class="my-filter-grid">
+            <select class="control">
+              <option>商品ID</option>
+              <option>商品名称</option>
+            </select>
+            <input class="control" placeholder="请输入" />
+            <input class="control" placeholder="店铺名称： 请输入" />
+            <select class="control">
+              <option value="" selected disabled hidden>选品理由</option>
+              <option>最新爆品</option>
+              <option>同行竞品</option>
+              <option>达人反需</option>
+              <option>承接商家</option>
+              <option>官方对接</option>
+              <option>潜力爆品</option>
+              <option>个人选品</option>
+              <option>其他线索</option>
+            </select>
+          </div>
+          <div class="page-title-row">
+            <div class="panel-title">数据列表 <span style="color:#d0d6e2">｜</span> <button class="link-button">设置表头</button></div>
+            <button class="btn primary" data-open-add-claim="true">＋ 新增选品</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <colgroup id="myColgroup"></colgroup>
+              <thead id="myProductHead"></thead>
+              <tbody id="myProductBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="myTotalText">共 0 条</span>
+            <span class="page">‹</span>
+            <span class="page active">1</span>
+            <span class="page">›</span>
+            <select class="control" style="width: 96px">
+              <option>20 条/页</option>
+              <option>50 条/页</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel filter-panel signup-page hidden" aria-label="报名商品筛选">
+          <div class="panel-head">
+            <div class="panel-title">筛选</div>
+            <button class="link-button">重置</button>
+          </div>
+          <div class="filter-grid">
+            <div class="search-combo">
+              <select class="control">
+                <option>商品ID</option>
+                <option>商品名称</option>
+              </select>
+              <input class="control" placeholder="请输入" />
+            </div>
+            <input class="control" placeholder="店铺名称： 请输入" />
+            <select class="control">
+              <option value="" selected disabled hidden>所属活动：请输入活动ID/活动名称</option>
+              <option>抖老板全品类招商对接活动</option>
+              <option>快手爆品拓展活动</option>
+            </select>
+            <select class="control">
+              <option value="" selected disabled hidden>计划来源</option>
+              <option>商家</option>
+              <option>团长</option>
+            </select>
+            <select class="control">
+              <option value="" selected disabled hidden>计划状态</option>
+              <option>待审核</option>
+              <option>审核通过</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="panel table-panel signup-page hidden" aria-label="报名商品">
+          <div class="table-toolbar">
+            <div class="panel-title">数据列表 <span style="color:#d0d6e2">｜</span> <button class="link-button">设置表头</button></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <colgroup>
+                <col style="width: 330px" />
+                <col style="width: 110px" />
+                <col style="width: 110px" />
+                <col style="width: 110px" />
+                <col style="width: 110px" />
+                <col style="width: 170px" />
+                <col style="width: 150px" />
+                <col style="width: 190px" />
+                <col style="width: 210px" />
+                <col style="width: 120px" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th>商品信息</th>
+                  <th>计划状态</th>
+                  <th>合作类型</th>
+                  <th>佣金率</th>
+                  <th>服务费率</th>
+                  <th>提报时间</th>
+                  <th>基础支付单量</th>
+                  <th>合作推广时间</th>
+                  <th>所属活动</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="signupProductBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <span id="signupTotalText">共 0 条</span>
+            <span class="page">‹</span>
+            <span class="page active">1</span>
+            <span class="page">›</span>
+            <select class="control" style="width: 96px">
+              <option>20 条/页</option>
+              <option>50 条/页</option>
+            </select>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-mask" id="claimModal" role="dialog" aria-modal="true" aria-label="认领商品">
+      <div class="modal">
+        <div class="modal-head">
+          <span>商品认领 <span class="help" title="认领成功后，商品会自动添加至拓品管理模块的待谈品页面中，请尽快谈品！">?</span></span>
+          <button class="close" data-close="claimModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <label class="form-label" for="claimProductName"><span class="required">*</span> 选品</label>
+            <div class="field-with-arrow">
+              <input class="control" id="claimProductName" placeholder="请输入商品id/商品名称" />
+              <span class="field-arrow">⌕</span>
+            </div>
+            <div class="field-error" id="claimProductError">请输入商品id/商品名称</div>
+            <div class="claim-product-picker hidden" id="claimProductPicker"></div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="claimReason"><span class="required">*</span> 选品理由</label>
+            <select class="control" id="claimReason">
+              <option value="">请选择</option>
+              <option>最新爆品</option>
+              <option>同行竞品</option>
+              <option>达人反需</option>
+              <option>承接商家</option>
+              <option>官方对接</option>
+              <option>潜力爆品</option>
+              <option>个人选品</option>
+              <option>其他线索</option>
+            </select>
+            <div class="field-error" id="claimReasonError">请选择选品理由</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="claimUrgency"><span class="required">*</span> 紧急程度</label>
+            <select class="control" id="claimUrgency">
+              <option value="">请选择</option>
+              <option>紧急</option>
+              <option>相对紧急</option>
+              <option>不紧急</option>
+            </select>
+            <div class="field-error" id="claimUrgencyError">请选择紧急程度</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="claimRemark">理由说明</label>
+            <textarea class="textarea" id="claimRemark" maxlength="80" placeholder="建议输入理由说明"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="claimModal">取消</button>
+          <button class="btn primary" id="confirmClaim">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-mask" id="talkModal" role="dialog" aria-modal="true" aria-label="商品流转提醒">
+      <div class="modal">
+        <div class="modal-head">
+          <span>商品流转提醒</span>
+          <button class="close" data-close="talkModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-title">确认将该商品流转至【谈品中】吗？</div>
+          <div class="product-meta" id="talkModalTime">--</div>
+          <div class="modal-product">
+            <div class="thumb" id="talkModalThumb"></div>
+            <div>
+              <div class="product-title" id="talkModalName">--</div>
+              <div class="product-meta" id="talkModalMeta">--</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="talkModal">取消</button>
+          <button class="btn primary" id="confirmTalk">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-mask" id="enrollModal" role="dialog" aria-modal="true" aria-label="已报名">
+      <div class="modal">
+        <div class="modal-head">
+          <span>已报名</span>
+          <button class="close" data-close="enrollModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-product">
+            <div class="thumb" id="enrollModalThumb"></div>
+            <div>
+              <div class="product-title" id="enrollModalName">--</div>
+              <div class="product-meta" id="enrollModalMeta">--</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <span class="form-label"><span class="required">*</span> 报名链接类型</span>
+            <div class="radio-row">
+              <label><input type="radio" name="linkType" value="new" checked /> 新链接</label>
+              <label><input type="radio" name="linkType" value="original" /> 原链接</label>
+            </div>
+          </div>
+          <div class="form-row" id="reportProductRow">
+            <label class="form-label" for="reportProductId"><span class="required">*</span> 提报商品ID</label>
+            <input class="control" id="reportProductId" placeholder="请输入提报商品ID" />
+            <div class="field-error" id="reportProductError">选择新链接时，提报商品ID必填</div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="enrollModal">取消</button>
+          <button class="btn primary" id="confirmEnroll">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-mask" id="goEnrollModal" role="dialog" aria-modal="true" aria-label="商品流转至待报名">
+      <div class="modal">
+        <div class="modal-head">
+          <span>商品流转提醒</span>
+          <button class="close" data-close="goEnrollModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-title">确认将该商品流转至【待报名】吗？</div>
+          <div class="product-meta" id="goEnrollModalTime">--</div>
+          <div class="modal-product">
+            <div class="thumb" id="goEnrollModalThumb"></div>
+            <div>
+              <div class="product-title" id="goEnrollModalName">--</div>
+              <div class="product-meta" id="goEnrollModalMeta">--</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="goEnrollModal">取消</button>
+          <button class="btn primary" id="confirmGoEnroll">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-mask" id="failModal" role="dialog" aria-modal="true" aria-label="拓品失败">
+      <div class="modal">
+        <div class="modal-head">
+          <span>拓品失败</span>
+          <button class="close" data-close="failModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-product">
+            <div class="thumb" id="failModalThumb"></div>
+            <div>
+              <div class="product-title" id="failModalName">--</div>
+              <div class="product-meta" id="failModalMeta">--</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="failReason"><span class="required">*</span> 失败原因</label>
+            <select class="control" id="failReason">
+              <option value="">请选择</option>
+              <option>不合作团长</option>
+              <option>产能不足</option>
+            </select>
+            <div class="field-error" id="failReasonError">请选择失败原因</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="failRemark">备注</label>
+            <textarea class="textarea" id="failRemark" maxlength="50" placeholder="请输入"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="failModal">取消</button>
+          <button class="btn primary" id="confirmFail">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-mask" id="cancelSelectModal" role="dialog" aria-modal="true" aria-label="取消选品">
+      <div class="modal">
+        <div class="modal-head">
+          <span>取消选品</span>
+          <button class="close" data-close="cancelSelectModal">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="cancel-note">
+            <span class="info-dot">i</span>
+            <span>注：点击取消后，反需任务商品会流入招商任务-线索公海，自选任务商品会流入商品公海。</span>
+          </div>
+          <div class="modal-product">
+            <div class="thumb" id="cancelSelectThumb"></div>
+            <div>
+              <div class="product-title" id="cancelSelectName">--</div>
+              <div class="product-meta" id="cancelSelectMeta">--</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="cancelReason"><span class="required">*</span> 取消原因</label>
+            <select class="control" id="cancelReason">
+              <option value="">请选择</option>
+              <option>建联失败</option>
+              <option>佣金空间小</option>
+              <option>有更好的替代品</option>
+              <option>已有类似商品</option>
+              <option>其他原因</option>
+            </select>
+            <div class="field-error" id="cancelReasonError">请选择取消原因</div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="cancelRemark">备注</label>
+            <textarea class="textarea" id="cancelRemark" maxlength="50" placeholder="请输入"></textarea>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn" data-close="cancelSelectModal">取消</button>
+          <button class="btn primary" id="confirmCancelSelect">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">操作成功</div>
+
+    <div class="drawer" id="followDrawer" aria-label="跟进">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <span>跟进</span>
+          <button class="close" data-close="followDrawer">×</button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-tabs">
+            <button class="drawer-tab active" id="followFormTab">跟进</button>
+            <button class="drawer-tab" id="followHistoryTab">历史记录</button>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="followContent"><span class="required">*</span> 跟进</label>
+            <textarea class="textarea" id="followContent" maxlength="100" placeholder="请输入"></textarea>
+            <div class="field-error" id="followContentError">请输入跟进内容</div>
+          </div>
+          <div class="form-row">
+            <div class="form-label">跟进截图</div>
+            <div class="upload-box">
+              <div>
+                <span class="upload-icon">☁</span>
+                <div>点击上传或拖拽文件到这里</div>
+                <div class="product-meta" style="margin-top: 6px">支持扩展名：.jpg .png</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-row hidden" id="followHistoryBlock">
+            <div class="form-label">历史记录</div>
+            <div id="followHistoryList"></div>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button class="btn" data-close="followDrawer">取消</button>
+          <button class="btn primary" id="confirmFollow">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer" id="historyDrawer" aria-label="历史记录">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <span>历史记录</span>
+          <button class="close" data-close="historyDrawer">×</button>
+        </div>
+        <div class="drawer-body">
+          <h3 id="historyName" style="margin: 0 0 8px; font-size: 16px">--</h3>
+          <div id="historyList"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const products = [
+        {
+          id: "KS10023801",
+          productCode: "KS 花生 99",
+          title: "正宗五香黑花生高蛋白装 休闲零食批发装",
+          category: "食品饮料",
+          price: 9.9,
+          sales1: 750,
+          sales7: 1000,
+          shelf30: [0, 0, 0, 20, 18, 22, 0, 0, 0, 10, 12, 0, 0, 0, 0],
+          addShelf: 0,
+          activeCreators: 128,
+          store: "贝贝的果果",
+          contact: "王亮 138****2041",
+          mechanism: ["直播返佣", "直播同款", "平台补贴"],
+          leaders: [{ name: "青山团长", phone: "135****8120" }],
+          shopCoopStatus: "拓展中",
+          advisor: "未分配",
+          reason: "待谈品超时",
+          claimedAdvisor: "",
+          lockExpireHours: 0,
+          inflowTime: "2026-06-04 11:30",
+          claimState: "open",
+          mineStore: false,
+          thumb: "linear-gradient(135deg, #8a5a44, #f6c37a)",
+          history: ["2026-06-04 11:30 系统按昨日全网销量流入公海", "2026-06-04 11:35 已匹配合作团长 1 位"]
+        },
+        {
+          id: "KS10023802",
+          productCode: "南瓜子 爆款",
+          title: "新疆甄选长粒南瓜子 椒盐原味干炒货休闲零食",
+          category: "食品饮料",
+          price: 10.9,
+          sales1: 0,
+          sales7: 0,
+          shelf30: [],
+          addShelf: 0,
+          activeCreators: 46,
+          store: "喀什老铺",
+          contact: "联系方式待确认",
+          mechanism: ["已获得流量扶持"],
+          leaders: [],
+          shopCoopStatus: "未合作",
+          advisor: "未分配",
+          reason: "招商删除/取消选品",
+          claimedAdvisor: "",
+          lockExpireHours: 0,
+          inflowTime: "2026-06-04 11:30",
+          claimState: "open",
+          mineStore: false,
+          thumb: "linear-gradient(135deg, #7fb069, #f4d35e)",
+          history: ["2026-06-04 11:30 人工导入公海", "2026-06-04 11:32 店铺联系方式缺失，待补全"]
+        },
+        {
+          id: "KS10023803",
+          productCode: "榨菜 15包",
+          title: "虾夷老字号海陵榨菜 50克脆菜丝咸菜到手15包",
+          category: "食品饮料",
+          price: 3.9,
+          sales1: 0,
+          sales7: 0,
+          shelf30: [0, 0, 0, 0, 4, 0, 0, 7, 0, 0, 3, 0],
+          addShelf: 0,
+          activeCreators: 89,
+          store: "海陵嫂副食",
+          contact: "赵敏 137****9901",
+          mechanism: ["直播返佣", "政策补贴"],
+          leaders: [{ name: "橙子团长", phone: "181****6023" }],
+          shopCoopStatus: "已合作",
+          advisor: "张楠",
+          reason: "谈品中超时",
+          claimedAdvisor: "张楠",
+          lockExpireHours: 48,
+          inflowTime: "2026-06-04 11:00",
+          claimState: "mine",
+          mineStore: true,
+          thumb: "linear-gradient(135deg, #d62828, #f77f00)",
+          history: ["2026-06-04 11:00 团长合作信号流入", "2026-06-04 11:10 张楠认领商品"]
+        },
+        {
+          id: "KS10023804",
+          productCode: "宠物沐浴露",
+          title: "沐浴露宠物除臭剂杀菌去味宠物狗猫专用",
+          category: "宠物生活",
+          price: 89,
+          sales1: 0,
+          sales7: 250,
+          shelf30: [0, 5, 0, 12, 0, 0, 0, 8, 9, 0, 14, 0],
+          addShelf: 0,
+          activeCreators: 31,
+          store: "天策宠物用品",
+          contact: "李婕 186****4102",
+          mechanism: ["直播同款", "已获得流量扶持"],
+          leaders: [],
+          shopCoopStatus: "拓展中",
+          advisor: "刘洋",
+          reason: "拓品失败",
+          claimedAdvisor: "刘洋",
+          lockExpireHours: 36,
+          inflowTime: "2026-06-04 08:53",
+          claimState: "locked",
+          mineStore: false,
+          thumb: "linear-gradient(135deg, #7bdff2, #b2f7ef)",
+          history: ["2026-06-04 08:53 货架增长信号流入", "2026-06-04 09:01 刘洋认领商品"]
+        },
+        {
+          id: "KS10023805",
+          productCode: "桃木手绳",
+          title: "桃木东南枝五色线绑桃木枝随身携带手绳",
+          category: "服饰内衣",
+          price: 9.99,
+          sales1: 0,
+          sales7: 0,
+          shelf30: [0, 0, 2, 0, 0, 5, 4, 0, 0, 8, 0, 0],
+          addShelf: 3,
+          activeCreators: 73,
+          store: "佑泰阁",
+          contact: "陈宁 139****1678",
+          mechanism: ["直播返佣", "已获得流量扶持"],
+          leaders: [
+            { name: "福袋团", phone: "177****3320" },
+            { name: "礼遇团长", phone: "159****8819" }
+          ],
+          shopCoopStatus: "未合作",
+          advisor: "未分配",
+          reason: "报名超时",
+          claimedAdvisor: "",
+          lockExpireHours: 0,
+          inflowTime: "2026-06-04 10:30",
+          claimState: "open",
+          mineStore: false,
+          thumb: "linear-gradient(135deg, #a0522d, #f4a261)",
+          history: ["2026-06-04 10:30 添加货架数增长流入", "2026-06-04 10:36 匹配合作团长 2 位"]
+        },
+        {
+          id: "KS10023806",
+          productCode: "独角沐浴香波",
+          title: "天策独角沐浴露宠物用沐浴香波美毛洗澡护毛",
+          category: "宠物生活",
+          price: 58,
+          sales1: 0,
+          sales7: 250,
+          shelf30: [0, 0, 0, 12, 0, 15, 0, 0, 18, 0, 0, 0],
+          addShelf: 0,
+          activeCreators: 58,
+          store: "天策宠物用品",
+          contact: "李婕 186****4102",
+          mechanism: ["直播同款"],
+          leaders: [{ name: "宠爱严选", phone: "176****2209" }],
+          shopCoopStatus: "已合作",
+          advisor: "张楠",
+          reason: "待谈品超时",
+          claimedAdvisor: "张楠",
+          lockExpireHours: 60,
+          inflowTime: "2026-06-04 08:53",
+          claimState: "mine",
+          mineStore: true,
+          thumb: "linear-gradient(135deg, #277da1, #90be6d)",
+          history: ["2026-06-04 08:53 同店铺商品流入", "2026-06-04 09:20 张楠认领商品"]
+        },
+        {
+          id: "KS10023807",
+          productCode: "夏季薄款口罩",
+          title: "健优达薄款口罩夏季一次性防护儿童成人高颜值透气",
+          category: "个护家清",
+          price: 9.9,
+          sales1: 0,
+          sales7: 0,
+          shelf30: [0, 0, 0, 0, 0, 0],
+          addShelf: 0,
+          activeCreators: 22,
+          store: "健优达工厂店",
+          contact: "周可 188****7641",
+          mechanism: ["政策补贴"],
+          leaders: [],
+          shopCoopStatus: "未合作",
+          advisor: "未分配",
+          reason: "招商删除/取消选品",
+          claimedAdvisor: "",
+          lockExpireHours: 0,
+          inflowTime: "2026-06-04 02:00",
+          claimState: "open",
+          mineStore: false,
+          thumb: "linear-gradient(135deg, #b8c0ff, #edf2fb)",
+          history: ["2026-06-04 02:00 人工导入公海"]
+        }
+      ];
+
+      let filters = {};
+      let activeSort = { key: "inflowTime", dir: "desc" };
+      let currentClaimId = null;
+      let currentClaimMode = "public";
+      let currentWorkflowId = null;
+      let currentPage = "public";
+      let activeMyTab = "waitTalk";
+
+      const myProducts = [
+        {
+          ...products[0],
+          id: "MY-WAIT-001",
+          stage: "waitTalk",
+          selectReason: "最新爆品",
+          urgency: "紧急",
+          claimRemark: "近7天全网销量稳定，适合优先建联",
+          claimedAdvisor: "张楠",
+          claimTime: "2026-06-04 12:05:00",
+          lockExpireHours: 72,
+          talkTime: "",
+          waitEnrollTime: "",
+          enrollTime: "",
+          failTime: "",
+          failReason: "",
+          selector: "张楠",
+          developMode: "招商自拓",
+          followRecords: [{ recorder: "张楠", time: "2026-06-04 12:10", content: "已联系店铺，等待商家回复佣金空间。" }],
+          deadlineHours: 70,
+          history: ["2026-06-04 12:05 张楠新增选品，进入待谈品"]
+        },
+        {
+          ...products[5],
+          id: "MY-TALK-001",
+          stage: "talking",
+          selectReason: "同行竞品",
+          urgency: "相对紧急",
+          claimRemark: "同店铺商品已有合作基础，适合推进谈品",
+          claimedAdvisor: "张楠",
+          claimTime: "2026-06-04 10:20:00",
+          lockExpireHours: 60,
+          talkTime: "2026-06-04 11:10:00",
+          waitEnrollTime: "",
+          enrollTime: "",
+          failTime: "",
+          failReason: "",
+          selector: "张楠",
+          developMode: "招商自拓",
+          followRecords: [{ recorder: "张楠", time: "2026-06-04 11:30", content: "商家接受初步合作，待确认报名链接。" }],
+          deadlineHours: 58,
+          history: ["2026-06-04 11:10 商品流转至谈品中"]
+        },
+        {
+          ...products[4],
+          id: "MY-ENROLL-001",
+          stage: "waitEnroll",
+          selectReason: "达人反需",
+          urgency: "紧急",
+          claimRemark: "已有团长反需，需尽快完成报名",
+          claimedAdvisor: "张楠",
+          claimTime: "2026-06-04 09:45:00",
+          lockExpireHours: 54,
+          talkTime: "2026-06-04 10:10:00",
+          waitEnrollTime: "2026-06-04 11:35:00",
+          enrollTime: "",
+          failTime: "",
+          failReason: "",
+          selector: "张楠",
+          developMode: "招商自拓",
+          followRecords: [{ recorder: "张楠", time: "2026-06-04 11:40", content: "团长已确认可承接，等待选择原链接或新链接报名。" }],
+          deadlineHours: 52,
+          history: ["2026-06-04 11:35 商品流转至待报名"]
+        },
+        {
+          ...products[6],
+          id: "MY-FAILED-001",
+          stage: "failed",
+          selectReason: "潜力爆品",
+          urgency: "不紧急",
+          claimRemark: "商品信息完整但商家合作意愿较弱",
+          claimedAdvisor: "张楠",
+          claimTime: "2026-06-03 15:20:00",
+          lockExpireHours: 0,
+          talkTime: "2026-06-03 16:00:00",
+          waitEnrollTime: "",
+          enrollTime: "",
+          failTime: "2026-06-04 09:30:00",
+          failReason: "产能不足",
+          selector: "张楠",
+          developMode: "招商自拓",
+          followRecords: [{ recorder: "张楠", time: "2026-06-04 09:20", content: "商家反馈近期产能不足，暂不参与招商。" }],
+          deadlineHours: 0,
+          history: ["2026-06-04 09:30 商品流转至拓品失败，原因：产能不足"]
+        }
+      ];
+      const signupProducts = [
+        {
+          id: "KS-SIGN-001",
+          productCode: "巴啦豆丁 雪莲补水",
+          title: "巴啦豆丁积雪草补水舒缓面膜组合装",
+          category: "个护家清",
+          price: 39.9,
+          shelf30: [2, 4, 3, 8, 5, 9, 6, 12],
+          store: "巴啦豆丁旗舰店",
+          contact: "赵可 136****9201",
+          mechanism: ["直播同款"],
+          leaders: [],
+          shopCoopStatus: "已合作",
+          thumb: "linear-gradient(135deg, #93c5fd, #67e8f9)",
+          planStatus: "待审核",
+          cooperationType: "商家",
+          commissionRate: "30%",
+          serviceRate: "5%",
+          submitTime: "2026-06-04 16:16:27",
+          basePayOrders: 1,
+          basePayDone: false,
+          promotionTime: "2026-06-04至2027-06-30",
+          activity: "抖老板全品类招商对接活动"
+        },
+        {
+          id: "KS-SIGN-002",
+          productCode: "拍一发二倾颜梳",
+          title: "【拍一发二】倾颜疏梳镜子便携套装",
+          category: "个护家清",
+          price: 29.9,
+          shelf30: [1, 4, 0, 5, 8, 4, 7, 10],
+          store: "倾颜生活馆",
+          contact: "孙晴 188****4012",
+          mechanism: ["平台补贴"],
+          leaders: [{ name: "橙子团长", phone: "181****6023" }],
+          shopCoopStatus: "拓展中",
+          thumb: "linear-gradient(135deg, #fbbf24, #f97316)",
+          planStatus: "审核通过",
+          cooperationType: "团长",
+          commissionRate: "25%",
+          serviceRate: "3%",
+          submitTime: "2026-05-28 16:52:58",
+          basePayOrders: 1,
+          basePayDone: false,
+          promotionTime: "2026-05-28至2028-05-26",
+          activity: "抖老板全品类招商对接活动"
+        }
+      ];
+      const myTabLabels = {
+        waitTalk: "待谈品",
+        talking: "谈品中",
+        waitEnroll: "待报名",
+        failed: "拓品失败"
+      };
+
+      function formatPrice(value) {
+        return `¥${Number(value).toFixed(value % 1 === 0 ? 0 : 2)}`;
+      }
+
+      function renderShelf30Sales(values) {
+        if (!values.length) {
+          return '<span class="empty">--</span>';
+        }
+        return values.reduce((total, value) => total + value, 0);
+      }
+
+      function nowText() {
+        return "2026-06-04 12:35:00";
+      }
+
+      function getProductThumb(item) {
+        return `<div class="thumb" style="--thumb-bg: ${item.thumb}"></div>`;
+      }
+
+      function getOfficialTagClass(tag) {
+        if (tag === "直播返佣") return "green";
+        if (tag === "已获得流量扶持" || tag.includes("补贴")) return "orange";
+        return "blue";
+      }
+
+      function renderOfficialTags(tags) {
+        return tags.map((tag) => `<span class="tag ${getOfficialTagClass(tag)}">${tag}</span>`).join("");
+      }
+
+      function renderShopCoopIcon(status) {
+        const isNone = status === "未合作";
+        const title = status === "已合作" ? "店铺合作中" : status === "拓展中" ? "店铺拓展中" : "店铺未合作";
+        return `<span class="coop-icon ${isNone ? "none" : ""}" title="${title}">↔</span>`;
+      }
+
+      function renderTrendLine(values) {
+        if (!values.length) return '<span class="empty">--</span>';
+        const max = Math.max(...values, 1);
+        const points = values
+          .map((value, index) => `${index * 8},${34 - Math.round((value / max) * 30)}`)
+          .join(" ");
+        return `<svg width="120" height="38" viewBox="0 0 120 38" aria-label="30天趋势图"><polyline points="${points}" fill="none" stroke="#2468f2" stroke-width="2" /></svg>`;
+      }
+
+      function renderMiniProduct(item) {
+        return `
+          <div class="product-cell">
+            ${getProductThumb(item)}
+            <div class="product-main">
+              <span class="product-title" title="${item.title}">${item.title}</span>
+              <div class="product-meta">¥${item.price}｜${item.store}</div>
+              <div class="tag-row">${renderOfficialTags(item.mechanism)}${renderShopCoopIcon(item.shopCoopStatus)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function createMyProduct(source, claimForm) {
+        return {
+          ...source,
+          stage: "waitTalk",
+          selectReason: claimForm.reason,
+          urgency: claimForm.urgency,
+          claimRemark: claimForm.remark,
+          claimedAdvisor: "张楠",
+          claimTime: nowText(),
+          lockExpireHours: 72,
+          talkTime: "",
+          enrollTime: "",
+          failTime: "",
+          failReason: "",
+          selector: "张楠",
+          developMode: "招商自拓",
+          followRecords: [],
+          deadlineHours: 72
+        };
+      }
+
+      function ensureMyProduct(source, claimForm) {
+        let item = myProducts.find((product) => product.id === source.id);
+        if (!item) {
+          item = createMyProduct(source, claimForm);
+          myProducts.unshift(item);
+        }
+        return item;
+      }
+
+      function createManualProduct(keyword) {
+        const normalizedKeyword = keyword.trim();
+        return {
+          id: /^KS/i.test(normalizedKeyword) ? normalizedKeyword.toUpperCase() : `KS-MANUAL-${Date.now().toString().slice(-6)}`,
+          productCode: normalizedKeyword,
+          title: normalizedKeyword,
+          category: "待确认",
+          price: 0,
+          sales1: 0,
+          sales7: 0,
+          shelf30: [],
+          addShelf: 0,
+          activeCreators: 0,
+          store: "店铺待确认",
+          contact: "联系方式待确认",
+          mechanism: ["个人选品"],
+          leaders: [],
+          shopCoopStatus: "未合作",
+          advisor: "张楠",
+          reason: "个人选品",
+          claimedAdvisor: "张楠",
+          lockExpireHours: 72,
+          inflowTime: nowText(),
+          claimState: "mine",
+          mineStore: true,
+          thumb: "linear-gradient(135deg, #2468f2, #8fd3ff)",
+          history: [`${nowText()} 张楠通过新增选品认领商品，锁定72小时`]
+        };
+      }
+
+      function releaseToPublic(item, reason) {
+        const publicItem = products.find((product) => product.id === item.id);
+        if (!publicItem) return;
+        publicItem.claimState = "open";
+        publicItem.advisor = "未分配";
+        publicItem.claimedAdvisor = "";
+        publicItem.lockExpireHours = 0;
+        publicItem.mineStore = false;
+        publicItem.reason = reason;
+      }
+
+      function maybeExpireClaimedProducts() {
+        myProducts.forEach((item) => {
+          if (item.stage !== "signedUp" && item.deadlineHours <= 0) {
+            const timeoutReason = item.stage === "waitTalk" ? "待谈品超时" : item.stage === "talking" ? "谈品中超时" : "报名超时";
+            item.stage = "failed";
+            item.failReason = timeoutReason;
+            item.failTime = nowText();
+            item.history.unshift(`${nowText()} 72小时锁定到期，系统自动流转至拓品失败并回流公海`);
+            releaseToPublic(item, timeoutReason);
+          }
+        });
+      }
+
+      function showToast(text) {
+        const toast = document.querySelector("#toast");
+        toast.textContent = text;
+        toast.classList.add("show");
+        window.clearTimeout(showToast.timer);
+        showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+
+      function matchFilters(item) {
+        const keyword = (filters.keyword || "").trim().toLowerCase();
+        const keywordSource = filters.keywordType === "id" ? item.id : filters.keywordType === "code" ? item.productCode : item.title;
+        const keywordHit = !keyword || keywordSource.toLowerCase().includes(keyword);
+        const storeKeyword = (filters.storeKeyword || "").trim().toLowerCase();
+        const storeHit = !storeKeyword || item.store.toLowerCase().includes(storeKeyword);
+
+        return (
+          keywordHit &&
+          storeHit &&
+          (!filters.category || item.category === filters.category) &&
+          (!filters.shopCoopStatus || item.shopCoopStatus === filters.shopCoopStatus) &&
+          (!filters.hasLeader || (filters.hasLeader === "yes" ? item.leaders.length > 0 : item.leaders.length === 0)) &&
+          (!filters.officialTag || item.mechanism.includes(filters.officialTag)) &&
+          (!filters.advisor || item.advisor === filters.advisor) &&
+          (!filters.reason || item.reason === filters.reason) &&
+          (!filters.mineOnly || item.mineStore)
+        );
+      }
+
+      function sortRows(rows) {
+        return [...rows].sort((a, b) => {
+          const { key, dir } = activeSort;
+          const left = a[key];
+          const right = b[key];
+          if (left === right) return 0;
+          const result = left > right ? 1 : -1;
+          return dir === "asc" ? result : -result;
+        });
+      }
+
+      function renderTable() {
+        const tbody = document.querySelector("#tableBody");
+        const rows = sortRows(products.filter(matchFilters));
+        document.querySelector("#totalText").textContent = `共 ${rows.length} 条`;
+        tbody.innerHTML = rows
+          .map((item) => {
+            const leaderHtml = item.leaders.length
+              ? item.leaders
+                  .map((leader) => `<div class="leader-line">${leader.name}｜${leader.phone}</div>`)
+                  .join("")
+              : '<span class="empty">暂无合作团长</span>';
+            const claimDisabled = item.claimState !== "open";
+            const disabledReason = item.claimState === "mine" ? "已认领" : "其他顾问已认领";
+            const claimAction = claimDisabled
+              ? `<span class="action-tip" title="${disabledReason}"><button class="text-button" disabled data-claim="${item.id}">认领商品</button></span>`
+              : `<button class="text-button" data-claim="${item.id}">认领商品</button>`;
+            return `
+              <tr>
+                <td>
+                  <div class="product-cell">
+                    <div class="thumb" style="--thumb-bg: ${item.thumb}"></div>
+                    <div class="product-main">
+                      <button class="text-button product-title" data-detail="${item.id}" title="${item.title}">${item.title}</button>
+                      <div class="product-meta">ID：${item.id}｜${item.category}</div>
+                      <div class="tag-row">${renderOfficialTags(item.mechanism)}${renderShopCoopIcon(item.shopCoopStatus)}</div>
+                      <div class="store-line">店铺：${item.store}｜${item.contact}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="price">${formatPrice(item.price)}</td>
+                <td class="num">${item.sales1}</td>
+                <td class="num">${item.sales7}</td>
+                <td class="num">${renderShelf30Sales(item.shelf30)}</td>
+                <td class="num">${item.addShelf}</td>
+                <td class="num">${item.activeCreators}</td>
+                <td><div class="leaders">${leaderHtml}</div></td>
+                <td>${item.inflowTime}</td>
+                <td>
+                  <div class="row-actions">
+                    ${claimAction}
+                    <button class="text-button" data-history="${item.id}">历史记录</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderMyProductPage() {
+        maybeExpireClaimedProducts();
+        Object.keys(myTabLabels).forEach((key) => {
+          const count = myProducts.filter((item) => item.stage === key).length;
+          const countNode = document.querySelector(`[data-count="${key}"]`);
+          if (countNode) countNode.textContent = count ? `（${count}）` : "";
+        });
+
+        document.querySelectorAll("#myTabs .tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.tab === activeMyTab);
+        });
+
+        const rows = myProducts.filter((item) => item.stage === activeMyTab);
+        const head = document.querySelector("#myProductHead");
+        const body = document.querySelector("#myProductBody");
+        const colgroup = document.querySelector("#myColgroup");
+        document.querySelector("#myTotalText").textContent = `共 ${rows.length} 条`;
+
+        if (activeMyTab === "failed") {
+          colgroup.innerHTML = `
+            <col style="width: 330px" /><col style="width: 90px" /><col style="width: 140px" />
+            <col style="width: 120px" /><col style="width: 120px" /><col style="width: 120px" />
+            <col style="width: 160px" /><col style="width: 150px" /><col style="width: 90px" />
+          `;
+          head.innerHTML = `
+            <tr>
+              <th>商品信息</th><th>价格</th><th>30天趋势图</th><th>选品类型</th>
+              <th>拓品方式</th><th>选品人</th><th>最近失败原因</th><th>最近拓品失败时间</th><th>操作</th>
+            </tr>
+          `;
+        } else {
+          colgroup.innerHTML = `
+            <col style="width: 330px" /><col style="width: 150px" /><col style="width: 140px" />
+            <col style="width: 110px" /><col style="width: 110px" /><col style="width: 160px" />
+            <col style="width: 240px" />
+          `;
+          head.innerHTML = `
+            <tr>
+              <th>商品信息</th><th>货架30日销量</th><th>选品理由</th><th>紧急程度</th>
+              <th>倒计时</th><th>${activeMyTab === "waitTalk" ? "认领时间" : activeMyTab === "waitEnroll" ? "待报名时间" : "谈品时间"}</th><th>操作</th>
+            </tr>
+          `;
+        }
+
+        if (!rows.length) {
+          body.innerHTML = `<tr><td colspan="${activeMyTab === "failed" ? 9 : 8}"><div class="empty-state">${myTabLabels[activeMyTab]}暂无商品</div></td></tr>`;
+          return;
+        }
+
+        body.innerHTML = rows
+          .map((item) => {
+            if (activeMyTab === "failed") {
+              return `
+                <tr>
+                  <td>${renderMiniProduct(item)}</td>
+                  <td class="price">${formatPrice(item.price)}</td>
+                  <td>${renderTrendLine(item.shelf30)}</td>
+                  <td>${item.selectReason}</td>
+                  <td>${item.developMode}</td>
+                  <td>${item.selector}</td>
+                  <td>${item.failReason || "--"}</td>
+                  <td>${item.failTime || "--"}</td>
+                  <td><button class="text-button" style="color: var(--red)" data-delete-failed="${item.id}">删除</button></td>
+                </tr>
+              `;
+            }
+            const base = `
+              <td>${renderMiniProduct(item)}</td>
+              <td class="num">${renderShelf30Sales(item.shelf30)}</td>
+              <td><span class="reason-badge">${item.selectReason}</span></td>
+              <td><span class="urgency-badge">${item.urgency}</span></td>
+            `;
+            if (activeMyTab === "waitTalk") {
+              return `
+                <tr>${base}
+                  <td><span class="countdown">${item.deadlineHours}小时</span></td>
+                  <td>${item.claimTime}</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="text-button" data-go-talk="${item.id}">去谈品</button>
+                      <button class="text-button" data-follow="${item.id}">跟进</button>
+                      <button class="text-button" style="color: var(--red)" data-cancel-select="${item.id}">取消选品</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }
+            if (activeMyTab === "talking") {
+              return `
+                <tr>${base}
+                  <td><span class="countdown">${item.deadlineHours}小时</span></td>
+                  <td>${item.talkTime}</td>
+                  <td>
+                    <div class="row-actions">
+                      <button class="text-button" data-go-enroll="${item.id}">去报名</button>
+                      <button class="text-button" data-follow="${item.id}">跟进</button>
+                      <button class="text-button" style="color: var(--red)" data-fail="${item.id}">拓品失败</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }
+            return `
+              <tr>${base}
+                <td><span class="countdown">${item.deadlineHours}小时</span></td>
+                <td>${item.waitEnrollTime || item.talkTime || item.claimTime}</td>
+                <td>
+                  <div class="row-actions">
+                    <button class="text-button" data-enroll="${item.id}">已报名</button>
+                    <button class="text-button" data-follow="${item.id}">跟进</button>
+                    <button class="text-button" style="color: var(--red)" data-fail="${item.id}">拓品失败</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function renderPlanStatus(status) {
+        return `<span class="status-text ${status === "审核通过" ? "success" : ""}">${status}</span>`;
+      }
+
+      function renderBasePayOrders(item) {
+        return `${item.basePayOrders}<span class="unfinished-badge">${item.basePayDone ? "已完成" : "未完成"}</span>`;
+      }
+
+      function renderSignupProductPage() {
+        const body = document.querySelector("#signupProductBody");
+        document.querySelector("#signupTotalText").textContent = `共 ${signupProducts.length} 条`;
+        if (!signupProducts.length) {
+          body.innerHTML = '<tr><td colspan="10"><div class="empty-state">暂无报名商品</div></td></tr>';
+          return;
+        }
+        body.innerHTML = signupProducts
+          .map(
+            (item) => `
+              <tr>
+                <td>${renderMiniProduct(item)}</td>
+                <td>${renderPlanStatus(item.planStatus)}</td>
+                <td><span class="coop-type-badge">${item.cooperationType}</span></td>
+                <td>${item.commissionRate}</td>
+                <td>${item.serviceRate}</td>
+                <td>${item.submitTime}</td>
+                <td>${renderBasePayOrders(item)}</td>
+                <td>${item.promotionTime}</td>
+                <td><span title="${item.activity}">${item.activity}</span></td>
+                <td><button class="text-button" data-publish-plan="${item.id}">发布计划</button></td>
+              </tr>
+            `
+          )
+          .join("");
+      }
+
+      function addSignupProduct(item, linkType, reportProductId) {
+        const existing = signupProducts.find((product) => product.id === item.id);
+        if (existing) {
+          existing.submitTime = item.enrollTime;
+          existing.linkType = linkType;
+          existing.reportProductId = reportProductId;
+          return;
+        }
+        signupProducts.unshift({
+          ...item,
+          planStatus: "待审核",
+          cooperationType: item.leaders.length ? "团长" : "商家",
+          commissionRate: item.leaders.length ? "25%" : "30%",
+          serviceRate: item.leaders.length ? "3%" : "5%",
+          submitTime: item.enrollTime,
+          basePayOrders: item.sales1 || 1,
+          basePayDone: false,
+          promotionTime: "2026-06-04至2027-06-30",
+          activity: "抖老板全品类招商对接活动",
+          linkType,
+          reportProductId
+        });
+      }
+
+      function collectFilters() {
+        filters = {
+          keywordType: document.querySelector("#keywordType").value,
+          keyword: document.querySelector("#keyword").value,
+          storeKeyword: document.querySelector("#storeKeyword").value,
+          category: document.querySelector("#category").value,
+          shopCoopStatus: document.querySelector("#shopCoopStatus").value,
+          hasLeader: document.querySelector("#hasLeader").value,
+          officialTag: document.querySelector("#officialTag").value,
+          advisor: document.querySelector("#advisor").value,
+          reason: document.querySelector("#reason").value,
+          mineOnly: document.querySelector("#mineOnly").checked
+        };
+      }
+
+      function resetFilters() {
+        document.querySelectorAll(".filter-panel input, .filter-panel select").forEach((control) => {
+          control.value = "";
+        });
+        document.querySelector("#keywordType").value = "title";
+        document.querySelector("#mineOnly").checked = false;
+        filters = {};
+        renderTable();
+      }
+
+      function switchPage(page) {
+        currentPage = page;
+        document.querySelectorAll("[data-page]").forEach((link) => {
+          link.classList.toggle("active", link.dataset.page === page);
+        });
+        document.querySelectorAll(".public-page").forEach((section) => {
+          section.classList.toggle("hidden", page !== "public");
+        });
+        document.querySelector("#myProductPage").classList.toggle("hidden", page !== "mine");
+        document.querySelectorAll(".signup-page").forEach((section) => {
+          section.classList.toggle("hidden", page !== "signup");
+        });
+        if (page === "public") renderTable();
+        if (page === "mine") renderMyProductPage();
+        if (page === "signup") renderSignupProductPage();
+      }
+
+      function switchMyTab(tab) {
+        activeMyTab = tab;
+        renderMyProductPage();
+      }
+
+      function fillModalProduct(prefix, item) {
+        const thumb = document.querySelector(`#${prefix}Thumb`);
+        if (thumb) {
+          thumb.style.setProperty("--thumb-bg", item.thumb);
+        }
+        const name = document.querySelector(`#${prefix}Name`);
+        const meta = document.querySelector(`#${prefix}Meta`);
+        if (name) name.textContent = item.title;
+        if (meta) meta.textContent = `¥${item.price}｜${item.store}`;
+      }
+
+      function findMyProduct(id) {
+        return myProducts.find((item) => item.id === id);
+      }
+
+      function openTalkModal(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        fillModalProduct("talkModal", item);
+        document.querySelector("#talkModalTime").textContent = nowText();
+        document.querySelector("#talkModal").classList.add("open");
+      }
+
+      function openEnrollModal(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        fillModalProduct("enrollModal", item);
+        document.querySelector('input[name="linkType"][value="new"]').checked = true;
+        document.querySelector("#reportProductId").value = "";
+        document.querySelector("#reportProductRow").classList.remove("hidden");
+        document.querySelector("#reportProductError").classList.remove("show");
+        document.querySelector("#enrollModal").classList.add("open");
+      }
+
+      function openGoEnrollModal(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        fillModalProduct("goEnrollModal", item);
+        document.querySelector("#goEnrollModalTime").textContent = nowText();
+        document.querySelector("#goEnrollModal").classList.add("open");
+      }
+
+      function openFailModal(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        fillModalProduct("failModal", item);
+        document.querySelector("#failReason").value = "";
+        document.querySelector("#failRemark").value = "";
+        document.querySelector("#failReasonError").classList.remove("show");
+        document.querySelector("#failModal").classList.add("open");
+      }
+
+      function renderFollowRecords(item) {
+        const records = item.followRecords || [];
+        document.querySelector("#followHistoryList").innerHTML = records.length
+          ? records
+              .map(
+                (entry) => `
+                  <div class="follow-record">
+                    <div class="follow-record-head">
+                      <span class="follow-avatar">${entry.recorder.slice(0, 1)}</span>
+                      <span class="follow-recorder">${entry.recorder}</span>
+                      <span class="history-time">${entry.time}</span>
+                    </div>
+                    <div class="follow-content">${entry.content}</div>
+                  </div>
+                `
+              )
+              .join("")
+          : '<div class="empty-state" style="padding: 24px">暂无跟进记录</div>';
+      }
+
+      function openFollowDrawer(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        document.querySelector("#followContent").value = "";
+        document.querySelector("#followContentError").classList.remove("show");
+        document.querySelector("#followHistoryBlock").classList.add("hidden");
+        document.querySelectorAll("#followDrawer .drawer-tab").forEach((tab, index) => {
+          tab.classList.toggle("active", index === 0);
+        });
+        renderFollowRecords(item);
+        document.querySelector("#followDrawer").classList.add("open");
+      }
+
+      function openCancelSelectModal(id) {
+        const item = findMyProduct(id);
+        if (!item) return;
+        currentWorkflowId = id;
+        fillModalProduct("cancelSelect", item);
+        document.querySelector("#cancelReason").value = "";
+        document.querySelector("#cancelRemark").value = "";
+        document.querySelector("#cancelReasonError").classList.remove("show");
+        document.querySelector("#cancelSelectModal").classList.add("open");
+      }
+
+      function renderClaimProductPicker(keyword = "") {
+        const normalizedKeyword = keyword.trim().toLowerCase();
+        const rows = products
+          .filter((item) => item.claimState === "open")
+          .filter(
+            (item) =>
+              !normalizedKeyword ||
+              item.id.toLowerCase().includes(normalizedKeyword) ||
+              item.title.toLowerCase().includes(normalizedKeyword) ||
+              item.store.toLowerCase().includes(normalizedKeyword)
+          )
+          .slice(0, 8);
+        const picker = document.querySelector("#claimProductPicker");
+        picker.innerHTML = rows.length
+          ? rows
+              .map(
+                (item) => `
+                  <button class="claim-picker-item" data-select-claim-product="${item.id}" type="button">
+                    <span class="claim-picker-thumb" style="--thumb-bg: ${item.thumb}">
+                      <span class="claim-picker-status">未招商</span>
+                    </span>
+                    <span>
+                      <span class="claim-picker-title" title="${item.title}">${item.title}</span>
+                      <span class="claim-picker-meta">佣金：30%　到手价：${formatPrice(item.price)}</span>
+                      <span class="claim-picker-meta">店铺名称：${item.store}</span>
+                    </span>
+                  </button>
+                `
+              )
+              .join("")
+          : '<div class="empty-state" style="padding: 24px">暂无可认领商品</div>';
+      }
+
+      function showClaimProductPicker() {
+        if (currentClaimMode !== "manual") return;
+        renderClaimProductPicker(document.querySelector("#claimProductName").value);
+        document.querySelector("#claimProductPicker").classList.remove("hidden");
+      }
+
+      function hideClaimProductPicker() {
+        document.querySelector("#claimProductPicker").classList.add("hidden");
+      }
+
+      function selectClaimProduct(id) {
+        const item = products.find((product) => product.id === id);
+        if (!item) return;
+        currentClaimId = id;
+        document.querySelector("#claimProductName").value = `${item.id}｜${item.title}`;
+        document.querySelector("#claimProductError").classList.remove("show");
+        hideClaimProductPicker();
+      }
+
+      function resetClaimModal() {
+        document.querySelector("#claimProductName").value = "";
+        document.querySelector("#claimReason").value = "";
+        document.querySelector("#claimUrgency").value = "";
+        document.querySelector("#claimRemark").value = "";
+        document.querySelector("#claimProductError").classList.remove("show");
+        document.querySelector("#claimReasonError").classList.remove("show");
+        document.querySelector("#claimUrgencyError").classList.remove("show");
+        hideClaimProductPicker();
+      }
+
+      function openAddClaimModal() {
+        currentClaimMode = "manual";
+        currentClaimId = null;
+        resetClaimModal();
+        document.querySelector("#claimProductName").disabled = false;
+        document.querySelector("#claimProductName").placeholder = "请输入商品id/商品名称";
+        renderClaimProductPicker();
+        document.querySelector("#claimModal").classList.add("open");
+      }
+
+      function openClaim(id) {
+        const item = products.find((product) => product.id === id);
+        if (!item || item.claimState !== "open") {
+          showToast("该商品已被认领，同一商品仅允许1名招商顾问认领");
+          return;
+        }
+        currentClaimMode = "public";
+        currentClaimId = id;
+        resetClaimModal();
+        document.querySelector("#claimProductName").value = `${item.id}｜${item.title}`;
+        document.querySelector("#claimProductName").disabled = true;
+        hideClaimProductPicker();
+        document.querySelector("#claimModal").classList.add("open");
+      }
+
+      function openHistory(id) {
+        const item = products.find((product) => product.id === id);
+        document.querySelector("#historyName").textContent = item.title;
+        document.querySelector("#historyList").innerHTML = item.history
+          .map((entry) => {
+            const [time, ...rest] = entry.split(" ");
+            return `<div class="history-item"><div class="history-time">${time}</div><div>${rest.join(" ")}</div></div>`;
+          })
+          .join("");
+        document.querySelector("#historyDrawer").classList.add("open");
+      }
+
+      // 这里模拟认领后写入“我已认领”。真实实现需要后端校验并发锁、权限和释放规则。
+      function confirmClaim() {
+        const productKeyword = document.querySelector("#claimProductName").value.trim();
+        const reason = document.querySelector("#claimReason").value;
+        const urgency = document.querySelector("#claimUrgency").value;
+        const remark = document.querySelector("#claimRemark").value.trim();
+        const needProductKeyword = currentClaimMode === "manual";
+        document.querySelector("#claimProductError").classList.toggle("show", needProductKeyword && !productKeyword);
+        document.querySelector("#claimReasonError").classList.toggle("show", !reason);
+        document.querySelector("#claimUrgencyError").classList.toggle("show", !urgency);
+        if ((needProductKeyword && !productKeyword) || !reason || !urgency) return;
+
+        let item = products.find((product) => product.id === currentClaimId);
+        if (currentClaimMode === "manual") {
+          item =
+            products.find((product) => product.id === currentClaimId) ||
+            products.find(
+              (product) => product.id.toLowerCase() === productKeyword.toLowerCase() || product.title.includes(productKeyword)
+            );
+          if (!item) {
+            item = createManualProduct(productKeyword);
+          }
+        }
+        if (!item) return;
+        if (item.claimState !== "open" && currentClaimMode !== "manual") {
+          document.querySelector("#claimModal").classList.remove("open");
+          showToast("该商品已被认领");
+          return;
+        }
+        if (item.claimState !== "open" && currentClaimMode === "manual" && !myProducts.some((product) => product.id === item.id)) {
+          showToast("该商品已被其他招商顾问认领");
+          return;
+        }
+        item.claimState = "mine";
+        item.advisor = "张楠";
+        item.claimedAdvisor = "张楠";
+        item.lockExpireHours = 72;
+        item.mineStore = true;
+        item.history.unshift(`2026-06-04 12:00 张楠认领商品，锁定72小时，选品理由：${reason}，紧急程度：${urgency}`);
+        ensureMyProduct(item, { reason, urgency, remark });
+        document.querySelector("#claimModal").classList.remove("open");
+        activeMyTab = "waitTalk";
+        renderTable();
+        if (currentPage === "mine") renderMyProductPage();
+        showToast("已认领该商品，可以在我的拓品-待谈品中查看");
+      }
+
+      function confirmTalk() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        item.stage = "talking";
+        item.talkTime = "2026-06-04 12:36:00";
+        item.history.unshift(`${item.talkTime} 商品流转至谈品中`);
+        document.querySelector("#talkModal").classList.remove("open");
+        renderMyProductPage();
+        showToast("已流转至谈品中");
+      }
+
+      function confirmGoEnroll() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        item.stage = "waitEnroll";
+        item.waitEnrollTime = "2026-06-04 12:38:00";
+        item.history.unshift(`${item.waitEnrollTime} 商品流转至待报名`);
+        document.querySelector("#goEnrollModal").classList.remove("open");
+        renderMyProductPage();
+        showToast("已流转至待报名");
+      }
+
+      function confirmEnroll() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        const linkType = document.querySelector('input[name="linkType"]:checked').value;
+        const reportProductId = document.querySelector("#reportProductId").value.trim();
+        if (linkType === "new" && !reportProductId) {
+          document.querySelector("#reportProductError").classList.add("show");
+          return;
+        }
+        item.stage = "signedUp";
+        item.enrollTime = "2026-06-04 12:40:00";
+        item.history.unshift(`${item.enrollTime} 商品已报名，链接类型：${linkType === "new" ? "新链接" : "原链接"}`);
+        addSignupProduct(item, linkType, reportProductId);
+        document.querySelector("#enrollModal").classList.remove("open");
+        renderMyProductPage();
+        renderSignupProductPage();
+        showToast("已报名成功，在报名商品中发布计划");
+      }
+
+      function confirmFail() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        const failReason = document.querySelector("#failReason").value;
+        const failRemark = document.querySelector("#failRemark").value.trim();
+        if (!failReason) {
+          document.querySelector("#failReasonError").classList.add("show");
+          return;
+        }
+        item.stage = "failed";
+        item.failReason = failRemark ? `${failReason}：${failRemark}` : failReason;
+        item.failTime = "2026-06-04 12:42:00";
+        item.history.unshift(`${item.failTime} 商品流转至拓品失败，原因：${item.failReason}`);
+        releaseToPublic(item, "拓品失败");
+        document.querySelector("#failModal").classList.remove("open");
+        activeMyTab = "failed";
+        renderMyProductPage();
+        showToast("已流转至拓品失败");
+      }
+
+      function confirmFollow() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        const content = document.querySelector("#followContent").value.trim();
+        if (!content) {
+          document.querySelector("#followContentError").classList.add("show");
+          return;
+        }
+        item.followRecords = item.followRecords || [];
+        item.followRecords.unshift({ recorder: "张楠", time: nowText(), content });
+        item.history.unshift(`${nowText()} 新增跟进记录：${content}`);
+        document.querySelector("#followDrawer").classList.remove("open");
+        showToast("跟进记录已保存");
+      }
+
+      function confirmCancelSelect() {
+        const item = findMyProduct(currentWorkflowId);
+        if (!item) return;
+        const cancelReason = document.querySelector("#cancelReason").value;
+        const cancelRemark = document.querySelector("#cancelRemark").value.trim();
+        if (!cancelReason) {
+          document.querySelector("#cancelReasonError").classList.add("show");
+          return;
+        }
+        item.history.unshift(`${nowText()} 取消选品，原因：${cancelRemark ? `${cancelReason}：${cancelRemark}` : cancelReason}`);
+        releaseToPublic(item, "招商删除/取消选品");
+        const index = myProducts.findIndex((product) => product.id === item.id);
+        if (index > -1) myProducts.splice(index, 1);
+        document.querySelector("#cancelSelectModal").classList.remove("open");
+        renderMyProductPage();
+        renderTable();
+        showToast("已取消选品，商品回流公海");
+      }
+
+      function deleteFailedProduct(id) {
+        const index = myProducts.findIndex((product) => product.id === id && product.stage === "failed");
+        if (index > -1) {
+          myProducts.splice(index, 1);
+          renderMyProductPage();
+          showToast("已删除失败记录");
+        }
+      }
+
+      function publishPlan(id) {
+        const item = signupProducts.find((product) => product.id === id);
+        if (!item) return;
+        showToast("进入发布计划配置，真实页面待接入");
+      }
+
+      document.querySelector("#searchBtn").addEventListener("click", () => {
+        collectFilters();
+        renderTable();
+      });
+      document.querySelector("#resetBtn").addEventListener("click", resetFilters);
+      document.querySelector("#resetTop").addEventListener("click", resetFilters);
+      document.querySelector("#mineOnly").addEventListener("change", () => {
+        collectFilters();
+        renderTable();
+      });
+      document.querySelector("#confirmClaim").addEventListener("click", confirmClaim);
+      document.querySelector("#confirmTalk").addEventListener("click", confirmTalk);
+      document.querySelector("#confirmGoEnroll").addEventListener("click", confirmGoEnroll);
+      document.querySelector("#confirmEnroll").addEventListener("click", confirmEnroll);
+      document.querySelector("#confirmFail").addEventListener("click", confirmFail);
+      document.querySelector("#confirmFollow").addEventListener("click", confirmFollow);
+      document.querySelector("#confirmCancelSelect").addEventListener("click", confirmCancelSelect);
+      document.querySelector("#claimReason").addEventListener("change", () => {
+        document.querySelector("#claimReasonError").classList.remove("show");
+      });
+      document.querySelector("#claimUrgency").addEventListener("change", () => {
+        document.querySelector("#claimUrgencyError").classList.remove("show");
+      });
+      document.querySelector("#claimProductName").addEventListener("input", () => {
+        currentClaimId = null;
+        document.querySelector("#claimProductError").classList.remove("show");
+        showClaimProductPicker();
+      });
+      document.querySelector("#claimProductName").addEventListener("focus", showClaimProductPicker);
+      document.querySelector("#claimProductName").addEventListener("click", showClaimProductPicker);
+      document.querySelector("#claimProductPicker").addEventListener("click", (event) => {
+        const option = event.target.closest("[data-select-claim-product]");
+        if (option) selectClaimProduct(option.dataset.selectClaimProduct);
+      });
+      document.querySelector("#failReason").addEventListener("change", () => {
+        document.querySelector("#failReasonError").classList.remove("show");
+      });
+      document.querySelector("#cancelReason").addEventListener("change", () => {
+        document.querySelector("#cancelReasonError").classList.remove("show");
+      });
+      document.querySelector("#followContent").addEventListener("input", () => {
+        document.querySelector("#followContentError").classList.remove("show");
+      });
+      document.querySelector("#followFormTab").addEventListener("click", () => {
+        document.querySelectorAll("#followDrawer .drawer-tab").forEach((tab, index) => {
+          tab.classList.toggle("active", index === 0);
+        });
+        document.querySelector("#followHistoryBlock").classList.add("hidden");
+      });
+      document.querySelector("#followHistoryTab").addEventListener("click", () => {
+        document.querySelectorAll("#followDrawer .drawer-tab").forEach((tab, index) => {
+          tab.classList.toggle("active", index === 1);
+        });
+        document.querySelector("#followHistoryBlock").classList.remove("hidden");
+      });
+      document.querySelectorAll('input[name="linkType"]').forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const isNewLink = document.querySelector('input[name="linkType"]:checked').value === "new";
+          document.querySelector("#reportProductRow").classList.toggle("hidden", !isNewLink);
+          document.querySelector("#reportProductError").classList.remove("show");
+        });
+      });
+      document.addEventListener("click", (event) => {
+        const page = event.target.dataset.page;
+        const tab = event.target.dataset.tab;
+        const claimId = event.target.dataset.claim;
+        const historyId = event.target.dataset.history;
+        const detailId = event.target.dataset.detail;
+        const goTalkId = event.target.dataset.goTalk;
+        const goEnrollId = event.target.dataset.goEnroll;
+        const enrollId = event.target.dataset.enroll;
+        const failId = event.target.dataset.fail;
+        const followId = event.target.dataset.follow;
+        const cancelSelectId = event.target.dataset.cancelSelect;
+        const deleteFailedId = event.target.dataset.deleteFailed;
+        const openAddClaim = event.target.dataset.openAddClaim;
+        const publishPlanId = event.target.dataset.publishPlan;
+        const closeId = event.target.dataset.close;
+        const claimModal = document.querySelector("#claimModal");
+        if (claimModal.classList.contains("open") && !event.target.closest("#claimProductPicker") && event.target.id !== "claimProductName") {
+          hideClaimProductPicker();
+        }
+        if (page) switchPage(page);
+        if (tab) switchMyTab(tab);
+        if (openAddClaim) openAddClaimModal();
+        if (claimId) openClaim(claimId);
+        if (historyId || detailId) openHistory(historyId || detailId);
+        if (goTalkId) openTalkModal(goTalkId);
+        if (goEnrollId) openGoEnrollModal(goEnrollId);
+        if (enrollId) openEnrollModal(enrollId);
+        if (failId) openFailModal(failId);
+        if (followId) openFollowDrawer(followId);
+        if (cancelSelectId) openCancelSelectModal(cancelSelectId);
+        if (deleteFailedId) deleteFailedProduct(deleteFailedId);
+        if (publishPlanId) publishPlan(publishPlanId);
+        if (closeId) document.querySelector(`#${closeId}`).classList.remove("open");
+        if (event.target.classList.contains("drawer")) event.target.classList.remove("open");
+      });
+      document.querySelectorAll(".sort").forEach((item) => {
+        item.addEventListener("click", () => {
+          const key = item.dataset.sort;
+          activeSort = {
+            key,
+            dir: activeSort.key === key && activeSort.dir === "desc" ? "asc" : "desc"
+          };
+          renderTable();
+        });
+      });
+
+      renderTable();
+      renderMyProductPage();
+      renderSignupProductPage();
+    </script>
+  </body>
+</html>
